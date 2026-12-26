@@ -1,0 +1,34 @@
+{
+  "configVersion": 0,
+  "apple": {
+    "info": {
+      "en-US": {
+        "title": "eclipStore: Apps e Jogos",
+        "subtitle": "Baixe e instale em um só lugar",
+        "description": "Encontre apps e jogos em um só lugar.\n\nA eclipStore reúne os novos apps e jogos em uma tela simples e limpa. Quando algo novo chegar, aparece direto na sua lista.\n\nDownload sem complicação. Os arquivos vêm em formato .zip e são extraídos automaticamente depois de baixar, sem etapas extras para você.\n\nUma vitrine leve, com visual moderno e navegação fluida, feita para você chegar rápido ao que interessa.\n\nAbra a eclipStore e acompanhe as novidades.",
+        "keywords": [
+          "loja",
+          "catálogo",
+          "novidades",
+          "zip",
+          "extrair",
+          "downloads",
+          "descobrir",
+          "aplicativos",
+          "games",
+          "vitrine"
+        ],
+        "promoText": ""
+      }
+    }
+  },
+  "play": {
+    "info": {
+      "en-US": {
+        "title": "eclipStore: Apps e Jogos",
+        "shortDescription": "Veja novos apps e jogos e baixe com extração automática de arquivos .zip.",
+        "fullDescription": "A eclipStore é uma loja simples para quem quer acompanhar novos apps e jogos em um só lugar. Ao abrir, você vê uma lista limpa, pensada para chegar rápido ao que interessa.\n\nSempre que um novo app ou jogo chega ao catálogo, ele aparece na tela inicial. Não é preciso procurar em vários lugares nem configurar nada.\n\nOs downloads vêm em formato .zip. Depois de baixar, o arquivo é extraído automaticamente, sem etapas manuais para quem usa.\n\nO visual é moderno, com animações suaves e navegação fluida. A interface é leve e direta, para você explorar sem distrações.\n\nPrincipais recursos:\n- Lista de apps e jogos na tela inicial\n- Novidades exibidas assim que chegam\n- Download de arquivos .zip com extração automática\n- Interface limpa, rápida e agradável\n\nInstale agora e acompanhe os lançamentos de forma prática."
+      }
+    }
+  }
+}
