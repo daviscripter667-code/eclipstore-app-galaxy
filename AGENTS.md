@@ -28,3 +28,12 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+# eclipStore
+
+- The product is an Expo phone app under `expo/`; the TanStack Start web app at the root is only its landing page, with no backend. Why: the user asked for an iPhone and Android app, then a site to download it.
+- Store items live in `expo/lib/catalog.ts`; adding one there is all a new title needs. Why: no backend yet.
+- Downloading and unpacking go through `expo/lib/install.ts` (phone) and `install.web.ts` (Quick view), sharing types in `install.shared.ts`. Why: file storage differs per platform.
+- Only files named `.zip` are extracted (`isZipName` in `expo/lib/files.ts`); `.aab`/`.apk` stay whole. Why: they are zip containers that must not be unpacked.
+- The landing page's download link and listed titles live in `src/lib/site.ts`. Why: one place to change when the real link arrives.
+- Both the phone app and the site are dark in every appearance, sharing the eclipse palette. Why: one brand across both.
