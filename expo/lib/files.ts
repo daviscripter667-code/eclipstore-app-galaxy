@@ -9,6 +9,16 @@ export function fileNameFromUrl(url: string): string {
   return name || "download";
 }
 
+/** The name a store item's file is saved under: its own `file` when the link does not end in one (Google Drive). */
+export function itemFileName(item: { url: string; file?: string }): string {
+  return item.file ?? fileNameFromUrl(item.url);
+}
+
+/** The direct download link of a file shared on Google Drive as "anyone with the link". */
+export function driveDownloadUrl(fileId: string): string {
+  return `https://drive.usercontent.google.com/download?id=${encodeURIComponent(fileId)}&export=download&confirm=t`;
+}
+
 /** Only files named .zip are unpacked: .aab and .apk are zip containers too and must stay whole. */
 export function isZipName(name: string): boolean {
   return /\.zip$/i.test(name.trim());

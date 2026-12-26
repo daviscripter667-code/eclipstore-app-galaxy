@@ -1,12 +1,12 @@
 import { unzipSync } from "fflate";
 
 import type { StoreItem } from "./catalog";
-import { fileNameFromUrl, isZipName, safeEntryPath } from "./files";
+import { itemFileName, isZipName, safeEntryPath } from "./files";
 import { breathe, EmptyFileError, type InstallFn, type SavedFile } from "./install.shared";
 
 // In the browser the file is read into memory; on a phone it is saved in the app's own storage.
 export const install: InstallFn = async (item, onProgress, signal) => {
-  const name = fileNameFromUrl(item.url);
+  const name = itemFileName(item);
   onProgress({ phase: "download", received: 0, total: null });
   const response = await fetch(item.url, { signal });
   if (!response.ok) throw new Error(`status ${response.status}`);

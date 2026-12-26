@@ -1,6 +1,6 @@
 import { expect, test } from "bun:test";
 
-import { fileNameFromUrl, formatBytes, isZipName, safeEntryPath } from "./files";
+import { driveDownloadUrl, fileNameFromUrl, formatBytes, isZipName, itemFileName, safeEntryPath } from "./files";
 
 test("only .zip downloads are extracted", () => {
   expect(isZipName("jogo.zip")).toBe(true);
@@ -24,4 +24,11 @@ test("sizes read in Portuguese", () => {
   expect(formatBytes(512)).toBe("512 B");
   expect(formatBytes(1536)).toBe("1,5 KB");
   expect(formatBytes(25 * 1024 * 1024)).toBe("25 MB");
+});
+
+test("a Google Drive item is saved under its own file name", () => {
+  const url = driveDownloadUrl("abc123");
+  expect(url).toContain("id=abc123");
+  expect(itemFileName({ url, file: "astra-ai.aab" })).toBe("astra-ai.aab");
+  expect(itemFileName({ url: "https://x.dev/a/pack.zip?v=2" })).toBe("pack.zip");
 });

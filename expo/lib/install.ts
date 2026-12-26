@@ -2,7 +2,7 @@ import { Directory, File, Paths } from "expo-file-system";
 import { unzipSync } from "fflate";
 
 import type { StoreItem } from "./catalog";
-import { fileNameFromUrl, isZipName, safeEntryPath } from "./files";
+import { itemFileName, isZipName, safeEntryPath } from "./files";
 import { breathe, EmptyFileError, type InstallFn, type SavedFile } from "./install.shared";
 
 function folderFor(id: string) {
@@ -14,7 +14,7 @@ export const install: InstallFn = async (item, onProgress, signal) => {
   if (folder.exists) folder.delete();
   folder.create({ intermediates: true });
 
-  const name = fileNameFromUrl(item.url);
+  const name = itemFileName(item);
   onProgress({ phase: "download", received: 0, total: null });
   const file = await File.downloadFileAsync(item.url, new File(folder, name), {
     idempotent: true,

@@ -8,7 +8,7 @@ import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { Meter } from "@/components/native";
 import { Text } from "@/components/ui/Text";
 import { catalog, type StoreItem } from "@/lib/catalog";
-import { fileNameFromUrl, formatBytes, isZipName } from "@/lib/files";
+import { itemFileName, formatBytes, isZipName } from "@/lib/files";
 import { readable } from "@/lib/layout";
 import { symbolProps } from "@/lib/symbols";
 import { useThemeColors } from "@/lib/theme";
@@ -85,7 +85,7 @@ function StoreRow({
   onRemove: () => void;
 }) {
   const c = useThemeColors();
-  const fileName = fileNameFromUrl(item.url);
+  const fileName = itemFileName(item);
 
   return (
     <View>
